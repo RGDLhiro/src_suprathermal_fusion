@@ -1,0 +1,46 @@
+
+
+&SWITCH
+
+    beam_switch = 5      ! 1-> p, 2-> d, 3-> t, 5-> a
+    target_switch = 1    ! 1-> p, 2-> d, 3-> t, 5-> a, 11-> 11B
+    
+    plasma_switch = 4    ! 1-> DT, 4-> pB11
+
+    Te_switch = 0     ! 0-> Te=Ti, 1-> Te=0.5Ti, 2-> Te=0.25Ti, 3-> Te=0.1Ti
+                      ! 4-> Ti=0-100keV:Te=Ti  Ti=100keV-:Te=100keV 
+                      ! 5-> Ti=0-50keV:Te=Ti  Ti=50keV-:Te=50keV 
+                      !** 6-> Ti is fixed 1keV (same condition as Belloni's study)
+
+    fix_switch = 0       ! 0-> fix 'rho', 1-> fix 'pPa', 2-> fix 'nicc'
+     rogcc_fix = 1000d0      ! mass density of plasma [g/cm3] (applied when 'fix_switch=0')
+     pPa_fix = 1.28d19       ! total pressure of plasma [Pa]  (applied when 'fix_switch=1')
+     nicc_fix = 1d28         ! ion number density [cm-3]      (applied when 'fix_switch=2')
+
+    sgmv_switch = 1    ! 0-> assume target particle is rest, 1-> use <sgmv>(E,T) data
+
+    pBcross_switch = 2   ! **when sgmv_switch=0 available**
+                         ! pB cross section: 1-> Nevins(2000), 2-> Tentori(2023)    
+  
+    Erec_min = 0.15d0     ! cut off energy of recoil particle [MeV] (for CLS)
+
+    thermal_cutoff_switch(1) = 0  ! 0-> use 'cutoff_factor', 1-> use 'cutoff_energy'
+      cutoff_factor(1) = 1d0   ! 'cutoff energy' = cutoff_factor * TikeV
+      cutoff_energy(1) = 1d0   ! [MeV]
+
+    thermal_cutoff_switch(2) = 0  ! 0-> use 'cutoff_factor', 1-> use 'cutoff_energy'
+      cutoff_factor(2) = 1d0   ! 'cutoff energy' = cutoff_factor * TikeV
+      cutoff_energy(2) = 1d0   ! [MeV]
+
+    recoil_cutoff = 0d0  ! stop calculating recoil ion spectrum under this energy [MeV]  
+  
+    ir_diag = 4    ! for output ! ir=1 -> composition is 1:1
+    it_diag = 7    ! for output ! it=7 -> ion temperature is 200 keV
+    ir_skip = 4    ! 0-> not skip
+    it_skip = 7    ! 0-> not skip
+
+    sigmav_nes_factor = 1d0  ! factor to artificially increase the NES reactivity (sigmav)
+    stpw_factor = 1d0  ! factor to aratificially increace the Coulomb stopping power
+
+
+&END

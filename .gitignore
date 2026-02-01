@@ -1,0 +1,4 @@
+*.mod
+test.f90
+not_used/
+a.out

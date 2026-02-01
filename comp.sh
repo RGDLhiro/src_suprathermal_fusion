@@ -1,0 +1,2 @@
+ifx module.f90 aamodule.f90 initl.f90 initl_loop.f90 input.f90 Bosch.f90 pBreact.f90\
+      stpw.f90 integral.f90 recoil_spectrum.f90 probability.f90 main.f90 output.f90 -traceback -O3 #-mcmodel=large -check all -debug -CB -g
